@@ -1,0 +1,59 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Background & Hero Section */
+.stApp {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+}
+
+.hero-section {
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    border-left: 5px solid #00D4FF;
+    margin-bottom: 2rem;
+}
+
+/* Info Boxes styled like Patient Churn App */
+.stAlert {
+    background-color: rgba(30, 41, 59, 0.7) !important;
+    border: 1px solid rgba(0, 212, 255, 0.2) !important;
+    color: #e2e8f0 !important;
+    border-radius: 10px !important;
+}
+
+/* Metric Cards Refinement */
+.metric-card {
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.metric-card h2 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin: 0;
+    background: -webkit-linear-gradient(#00D4FF, #0072FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Forms & Sliders */
+.stSlider [data-baseweb="slider"] {
+    margin-bottom: 25px;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #0f172a;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
