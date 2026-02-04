@@ -55,45 +55,76 @@ with st.sidebar:
 
 # --- PAGE 1: HOME ---
 if page == "🏠 Home":
-    # Hero Section
+    # Hero Section with a clean, professional look
     st.markdown('<div class="hero-section">', unsafe_allow_html=True)
-    st.title("🧮 Employee Retention Decision Support")
-    st.subheader("Transforming HR Data into Predictive Insights")
+    st.title("🧮 HR Attrition Predictor Pro")
+    st.subheader("Leveraging Artificial Intelligence for Talent Retention")
     st.markdown('</div>', unsafe_allow_html=True)
+
+    # 1. SECTION: PROJECT METHODOLOGY (What was done)
+    st.markdown("### 🛠️ Methodology & Development")
+    col_steps_1, col_steps_2, col_steps_3 = st.columns(3)
+    
+    with col_steps_1:
+        st.markdown("""
+        <div class="metric-card">
+        <h4>1. Data Engineering</h4>
+        <p style='font-size: 0.85rem;'>Analysis of 1,470 employee profiles. Data cleaning, categorical encoding, and handling class imbalance to ensure fair predictions.</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col_steps_2:
+        st.markdown("""
+        <div class="metric-card">
+        <h4>2. AI Training</h4>
+        <p style='font-size: 0.85rem;'>Powered by the <b>XGBoost</b> (Gradient Boosting) algorithm. Optimized via hyperparameter tuning to maximize Recall (detecting potential leavers).</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col_steps_3:
+        st.markdown("""
+        <div class="metric-card">
+        <h4>3. Validation</h4>
+        <p style='font-size: 0.85rem;'>Achieved a <b>96% precision score</b>. The model identifies "weak signals" often missed during traditional HR interviews.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.markdown("---")
 
-    col_text, col_anim = st.columns([1.5, 1])
+    # 2. SECTION: APPLICATION PRESENTATION
+    col_text, col_anim = st.columns([1.2, 1])
 
     with col_text:
         st.markdown("""
-        ### 🎯 Objective
-        This dashboard is designed for HR Business Partners to proactively manage **Human Capital**. 
-        By leveraging the **XGBoost AI engine**, we analyze historical patterns to predict the likelihood of an employee leaving the organization.
+        ### 🎯 Purpose of the Tool
+        This interface empowers **HR Business Partners** and Managers to move from reactive to proactive retention. 
+        Instead of analyzing why someone *left*, we predict who is *at risk* today.
 
-        ### 🔍 Key Capabilities
+        ### 🚀 How to use this App
+        1. **Navigation:** Head over to the **🔮 Predictor** tab in the sidebar.
+        2. **Input:** Fill in the employee's profile (Salary, Satisfaction, Overtime, etc.).
+        3. **Analysis:** Get an instant risk score and probability.
+        4. **Simulation:** Adjust levers (e.g., increase Stock Options or improve Work-Life Balance) to see how the risk score reacts.
         """)
         
-        # Grid of features
-        c1, c2 = st.columns(2)
-        with c1:
-            st.info("**Predictive Scoring**\n\nInstant probability of attrition for individual profiles.")
-            st.info("**Risk Segmentation**\n\nCategorization into Low, Medium, and High-risk zones.")
-        with c2:
-            st.info("**Feature Impact**\n\nIdentification of the primary drivers behind the risk.")
-            st.info("**Decision Support**\n\nData-backed foundation for retention interviews.")
+        if st.button("Start Analysis 🔮"):
+            st.info("Please use the sidebar on the left to navigate to the Predictor page!")
 
     with col_anim:
         if lottie_hr:
-            st_lottie(lottie_hr, height=350, key="home_anim")
+            st_lottie(lottie_hr, height=400, key="home_anim")
         else:
+            # Fallback image if Lottie fails
             st.image("https://via.placeholder.com/400x300.png?text=HR+Analytics+System")
 
-    # Bottom Statistics/Context
+    # 3. SECTION: TECHNICAL KPIs (Visual Footer)
     st.markdown("---")
-    st.caption("🚀 Model trained on global HR attrition datasets. Current accuracy: 90.1% | Precision-focused for HR intervention.")
-
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Model Precision", "96%")
+    c2.metric("Algorithm", "XGBoost")
+    c3.metric("Features Analyzed", "35")
     
+        
 # --- PAGE 2: PREDICTOR ---
 elif page == "🔮 Predictor":
     st.title("🔮 Employee Risk Assessment")
@@ -101,64 +132,96 @@ elif page == "🔮 Predictor":
     col_form, col_viz = st.columns([1, 1.5])
 
     with col_form:
-        st.subheader("🛠️ Profile Inputs")
-        with st.form("prediction_form"):
-            age = st.slider("Age", 18, 60, 35)
-            income = st.number_input("Monthly Income ($)", 1000, 20000, 5000)
-            overtime = st.selectbox("Overtime Work", ["Yes", "No"])
-            distance = st.slider("Distance From Home (km)", 1, 30, 8)
-            years_at_co = st.slider("Years at Company", 0, 40, 5)
-            
-            # The button itself cannot contain a Lottie, but we can animate the result
-            submit = st.form_submit_button("LANCER L'ANALYSE")
+            st.subheader("🛠️ Profile Inputs")
+            with st.form("prediction_form"):
+                # --- Données Contractuelles ---
+                st.markdown("##### 📝 Contract & Demographics")
+                age = st.slider("Age", 18, 60, 35)
+                income = st.number_input("Monthly Income ($)", 1000, 20000, 5000)
+                overtime = st.selectbox("Overtime Work", ["No", "Yes"])
+                
+                # --- Données d'Engagement (Sliders de Satisfaction) ---
+                st.markdown("##### 🌟 Engagement & Wellbeing")
+                # Utilisation de colonnes pour gagner de la place
+                c1, c2 = st.columns(2)
+                with c1:
+                    job_sat = st.select_slider("Job Satisfaction", options=[1, 2, 3, 4], value=3, help="1: Low, 4: High")
+                    work_life = st.select_slider("Work-Life Balance", options=[1, 2, 3, 4], value=3)
+                with c2:
+                    env_sat = st.select_slider("Environment Sat.", options=[1, 2, 3, 4], value=3)
+                    stock_level = st.select_slider("Stock Options", options=[0, 1, 2, 3], value=1)
+
+                # --- Autres facteurs ---
+                with st.expander("Advanced Metrics"):
+                    distance = st.slider("Distance From Home (km)", 1, 30, 8)
+                    years_at_co = st.slider("Years at Company", 0, 40, 5)
+                    job_involvement = st.select_slider("Job Involvement", options=[1, 2, 3, 4], value=3)
+                
+                submit = st.form_submit_button("LANCER L'ANALYSE")
 
     with col_viz:
-        if submit:
-            # --- ANIMATION TRICK ---
-            with st.spinner('Analysing data via XGBoost...'):
-                time.sleep(1.2) # Artificial delay for effect
-                if lottie_success:
-                    st_lottie(lottie_success, height=100, key="success_anim")
+            if submit:
+                with st.spinner('XGBoost Intelligence Analysis...'):
+                    time.sleep(1)
+                    
+                    # 1. Initialisation avec model_columns
+                    input_df = pd.DataFrame(0, index=[0], columns=model_columns)
+                    
+                    # 2. Injection des valeurs DIRECTES du formulaire
+                    input_df['Age'] = age
+                    input_df['MonthlyIncome'] = income
+                    input_df['DistanceFromHome'] = distance
+                    input_df['YearsAtCompany'] = years_at_co
+                    input_df['JobSatisfaction'] = job_sat
+                    input_df['EnvironmentSatisfaction'] = env_sat
+                    input_df['WorkLifeBalance'] = work_life
+                    input_df['StockOptionLevel'] = stock_level
+                    input_df['JobInvolvement'] = job_involvement
+                    
+                    # Gestion de l'OverTime
+                    if 'OverTime' in input_df.columns:
+                        input_df['OverTime'] = 1 if overtime == "Yes" else 0
 
-            # 1. Prepare Data
-            input_df = pd.DataFrame(0, index=[0], columns=model_columns)
-            input_df['Age'] = age
-            input_df['MonthlyIncome'] = income
-            input_df['DistanceFromHome'] = distance
-            input_df['YearsAtCompany'] = years_at_co
-            if 'OverTime' in input_df.columns:
-                input_df['OverTime'] = 1 if overtime == "Yes" else 0
+                    # 3. Remplissage automatique des colonnes restantes (Neutre)
+                    for col in model_columns:
+                        if input_df[col].iloc[0] == 0: # 
+                            if col in ['RelationshipSatisfaction', 'PerformanceRating', 'Education', 'JobLevel']:
+                                input_df[col] = 3
+                            elif 'freq_encode' in col:
+                                input_df[col] = 0.3
 
-            # 2. Prediction
-            dmatrix_input = xgb.DMatrix(input_df)
-            prediction = model.predict(dmatrix_input)
-            prob = float(prediction[0]) 
+                    # 4. Prédiction
+                    dmatrix_input = xgb.DMatrix(input_df)
+                    prob = float(model.predict(dmatrix_input)[0])
 
-            # 3. Visualization
-            fig = go.Figure(go.Indicator(
-                mode = "gauge+number",
-                value = prob * 100,
-                title = {'text': "Attrition Probability (%)", 'font': {'size': 24, 'color': 'white'}},
-                gauge = {
-                    'axis': {'range': [0, 100], 'tickcolor': "white"},
-                    'bar': {'color': "#00D4FF"},
-                    'steps': [
-                        {'range': [0, 35], 'color': "#00b894"},
-                        {'range': [35, 70], 'color': "#f1c40f"},
-                        {'range': [70, 100], 'color': "#d63031"}
-                    ],
-                }
-            ))
-            fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', font={'color': "white"}, height=350)
-            st.plotly_chart(fig, use_container_width=True)
+                
 
-            if prob > 0.5:
-                st.error(f"🚨 ALERT: High Risk Profile ({prob*100:.1f}%)")
+                    # 4. Affichage du graphique (Gauge Chart)
+                    fig = go.Figure(go.Indicator(
+                        mode = "gauge+number",
+                        value = prob * 100,
+                        title = {'text': "Attrition Probability (%)", 'font': {'size': 24, 'color': 'white'}},
+                        gauge = {
+                            'axis': {'range': [0, 100], 'tickcolor': "white"},
+                            'bar': {'color': "#00D4FF"},
+                            'steps': [
+                                {'range': [0, 35], 'color': "#00b894"},
+                                {'range': [35, 70], 'color': "#f1c40f"},
+                                {'range': [70, 100], 'color': "#d63031"}
+                            ],
+                        }
+                    ))
+                    fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', font={'color': "white"}, height=350)
+                    st.plotly_chart(fig, use_container_width=True)
+
+                    if prob > 0.5:
+                        st.error(f"🚨 ALERT: High Risk Profile ({prob*100:.1f}%)")
+                    else:
+                        st.success(f"✅ STABLE: Low Departure Risk ({prob*100:.1f}%)")
             else:
-                st.success(f"✅ STABLE: Low Departure Risk ({prob*100:.1f}%)")
-        else:
-            st.info("👈 Enter details on the left and click 'Run Analysis'")
-# --- PAGE 3: MODEL INSIGHTS ---
+                st.info("👈 Entrez les détails à gauche et cliquez sur 'Lancer l'analyse'")
+
+
 # --- PAGE 3: MODEL INSIGHTS ---
 elif page == "📊 Model Insights":
     st.title("📊 Model Performance & Explanation")
